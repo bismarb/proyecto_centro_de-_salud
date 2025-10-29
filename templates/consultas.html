@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Consultas Médicas{% endblock %}
+
+{% block content %}
+<h2>Consultas Registradas</h2>
+
+<a href="{{ url_for('nueva_consulta') }}" class="btn btn-success mb-3">Registrar Nueva Consulta</a>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flashes">
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<table class="table table-bordered table-striped">
+  <thead class="table-light">
+    <tr>
+      <th>ID</th>
+      <th>Paciente</th>
+      <th>Médico</th>
+      <th>Fecha</th>
+      <th>Diagnóstico</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in consultas %}
+    <tr>
+      <td>{{ c.id }}</td>
+      <td>{{ c.paciente }}</td>
+      <td>{{ c.medico }}</td>
+      <td>{{ c.fecha }}</td>
+      <td>{{ c.diagnostico }}</td>
+      <td>
+        <a href="{{ url_for('editar_consulta', id=c.id) }}" class="btn btn-primary btn-sm">Editar</a>
+        <a href="{{ url_for('eliminar_consulta', id=c.id) }}"
+           class="btn btn-danger btn-sm"
+           onclick="return confirm('¿Está seguro de eliminar esta consulta?')">
+           Eliminar
+        </a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

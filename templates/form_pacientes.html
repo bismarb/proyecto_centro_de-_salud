@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card-header">
+        <h2>
+            {% if paciente %}
+            Editar Paciente
+            {% else %}
+            Registrar Paciente
+            {% endif %}
+        </h2>
+    </div>
+
+
+<form method="POST">
+    <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre</label>
+        <input type="text" name="nombre" id="nombre" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="edad" class="form-label">Edad</label>
+        <input type="number" name="edad" id="edad" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="sexo" class="form-label">Sexo</label>
+        <select name="sexo" id="sexo" class="form-select" required>
+            <option value="">Seleccione</option>
+            <option value="M">Masculino</option>
+            <option value="F">Femenino</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="telefono" class="form-label">Teléfono</label>
+        <input type="text" name="telefono" id="telefono" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar Paciente</button>
+    <a href="{{ url_for('pacientes') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
